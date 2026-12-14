@@ -1,7 +1,5 @@
 import Target
 
-namespace CyclicNine
-
 private def u : FreeGroup Bool := FreeGroup.of false
 private def y : FreeGroup Bool := FreeGroup.of true
 private def word (g : ZMod 9) : FreeGroup Bool := u ^ g.val
@@ -220,7 +218,7 @@ private theorem killed_H (κ : ZMod 9 ≃ ZMod 9) (h0 : κ 0 = 0) (h3 : κ 3 = 6
   · change U ^ (3 * 2) = 1
     rw [pow_mul, u3, one_pow]
 
-theorem kernel_classification : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   change ∀ κ : ZMod 9 ≃ ZMod 9,
     (∀ h g, inH h → κ (h + g) = κ h + κ g) → _ → _ →
       ∀ g, word g ∈ Subgroup.normalClosure (relations κ) ↔
@@ -239,8 +237,3 @@ theorem kernel_classification : wishpool_target_prop := by
     · rintro (rfl | ⟨_, hg⟩)
       · simp [word]
       · exact killed_H κ h0 h3 g hg
-
-end CyclicNine
-
-theorem wishpool_solution : wishpool_target_prop := by
-  exact CyclicNine.kernel_classification
